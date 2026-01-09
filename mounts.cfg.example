@@ -1,0 +1,24 @@
+# Sandbox Mounts Configuration
+#
+# Define files and directories to mount into the Docker container.
+# Format: <local_path>:<container_path>[:<options>]
+#
+# Options:
+#   ro - mount as read-only
+#   rw - mount as read-write (default)
+#
+# Container paths:
+#   /sandbox/data     - general data directory
+#   /sandbox/inputs   - input files
+#   /sandbox/outputs  - output files (use rw)
+#   /sandbox/config   - configuration files
+#
+# Lines starting with # are comments
+# Empty lines are ignored
+# Paths can be relative (to this config file) or absolute
+
+# Examples:
+# ./data:/sandbox/data:ro
+# ./inputs:/sandbox/inputs:ro
+# ./outputs:/sandbox/outputs:rw
+# /etc/myapp/config.json:/sandbox/config/config.json:ro
