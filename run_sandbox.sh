@@ -19,10 +19,23 @@ NC='\033[0m'
 usage() {
     echo "Usage: $0 [options] <python_script.py> [-- script_args...]"
     echo ""
-    echo "Options:"
+    echo "Mount options:"
     echo "  -d, --dir <directory>   Mount additional directory into /sandbox/data"
     echo "  -m, --mounts <file>     Specify mounts config file (default: mounts.cfg)"
     echo "  -M, --no-mounts         Ignore mounts.cfg even if it exists"
+    echo ""
+    echo "Report verbosity:"
+    echo "  -q, --quiet             Suppress script output, show only monitoring report"
+    echo "  -s, --stats             Show statistics summary only (no details)"
+    echo "      (default)           Show full details"
+    echo ""
+    echo "Report modifiers:"
+    echo "  --subnet                Consolidate network traffic by /24 subnet"
+    echo "  --no-color              Disable colored output"
+    echo "  --files-only            Only show file activity report"
+    echo "  --network-only          Only show network activity report"
+    echo ""
+    echo "Other options:"
     echo "  -b, --build             Force rebuild of Docker image"
     echo "  -h, --help              Show this help message"
     echo ""
@@ -32,11 +45,13 @@ usage() {
     echo "  Lines starting with # are comments"
     echo ""
     echo "Examples:"
-    echo "  $0 script.py"
-    echo "  $0 script.py -- --input data.txt --verbose"
-    echo "  $0 -d ./data script.py -- -o output.txt"
-    echo "  $0 -m custom_mounts.cfg script.py"
-    echo "  $0 --build script.py -- arg1 arg2"
+    echo "  $0 script.py                        # Full report"
+    echo "  $0 -s script.py                     # Stats only"
+    echo "  $0 -q script.py                     # Quiet mode (script output only)"
+    echo "  $0 --subnet script.py               # Network by subnet"
+    echo "  $0 --network-only -s script.py      # Network stats only"
+    echo "  $0 script.py -- --input data.txt    # Pass args to script"
+    echo "  $0 -d ./data script.py              # Mount data directory"
 }
 
 # Parse a mounts config file and add to DOCKER_ARGS
@@ -93,6 +108,7 @@ MOUNTS_CFG=""
 NO_MOUNTS=false
 FORCE_BUILD=false
 SCRIPT_ARGS=()
+MONITOR_ARGS=()  # Arguments to pass to sandbox_monitor.sh
 
 while [[ $# -gt 0 ]]; do
     case $1 in
@@ -110,6 +126,30 @@ while [[ $# -gt 0 ]]; do
             ;;
         -b|--build)
             FORCE_BUILD=true
+            shift
+            ;;
+        -q|--quiet)
+            MONITOR_ARGS+=("--quiet")
+            shift
+            ;;
+        -s|--stats)
+            MONITOR_ARGS+=("--stats")
+            shift
+            ;;
+        --subnet)
+            MONITOR_ARGS+=("--subnet")
+            shift
+            ;;
+        --no-color)
+            MONITOR_ARGS+=("--no-color")
+            shift
+            ;;
+        --files-only)
+            MONITOR_ARGS+=("--files-only")
+            shift
+            ;;
+        --network-only)
+            MONITOR_ARGS+=("--network-only")
             shift
             ;;
         -h|--help)
@@ -206,7 +246,15 @@ if [ -n "$EXTRA_DIR" ]; then
     echo -e "${CYAN}  Mount: $EXTRA_DIR_ABS -> /sandbox/data${NC}"
 fi
 
-DOCKER_ARGS+=("$IMAGE_NAME" "/sandbox/scripts/$SCRIPT_BASENAME")
+DOCKER_ARGS+=("$IMAGE_NAME")
+
+# Add monitor arguments (verbosity options) if any
+if [ ${#MONITOR_ARGS[@]} -gt 0 ]; then
+    DOCKER_ARGS+=("${MONITOR_ARGS[@]}")
+fi
+
+# Add the script path
+DOCKER_ARGS+=("/sandbox/scripts/$SCRIPT_BASENAME")
 
 # Add script arguments if any
 if [ ${#SCRIPT_ARGS[@]} -gt 0 ]; then

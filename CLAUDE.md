@@ -19,7 +19,7 @@ docker build -t python-sandbox-monitor .
 ## Running the Sandbox
 
 ```bash
-# Basic usage
+# Basic usage (full report)
 ./run_sandbox.sh <script.py>
 
 # Pass arguments to the Python script (use -- to separate)
@@ -37,6 +37,31 @@ docker build -t python-sandbox-monitor .
 
 # Force rebuild
 ./run_sandbox.sh --build script.py
+```
+
+## Report Verbosity Options
+
+```bash
+# Quiet mode - suppress script output, show only monitoring report
+./run_sandbox.sh -q script.py
+
+# Stats only - show statistics summary without detailed listings
+./run_sandbox.sh -s script.py
+
+# Network traffic consolidated by /24 subnet
+./run_sandbox.sh --subnet script.py
+
+# Disable colored output (useful for logging)
+./run_sandbox.sh --no-color script.py
+
+# Show only file activity report
+./run_sandbox.sh --files-only script.py
+
+# Show only network activity report
+./run_sandbox.sh --network-only script.py
+
+# Combine options: network stats only, by subnet
+./run_sandbox.sh --network-only -s --subnet script.py
 ```
 
 ## Mounts Configuration
