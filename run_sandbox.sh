@@ -174,6 +174,7 @@ DOCKER_ARGS=(
     "run"
     "--rm"
     "--cap-add=SYS_PTRACE"  # Needed for some monitoring capabilities
+    "--cap-add=NET_RAW"     # Needed for tcpdump network monitoring
     "-v" "$PYTHON_SCRIPT_ABS:/sandbox/scripts/$SCRIPT_BASENAME:ro"
 )
 

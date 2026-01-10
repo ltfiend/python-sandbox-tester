@@ -2,9 +2,10 @@ FROM registry.devries.tv/dns-jupyter
 
 USER root
 
-# Install inotify-tools for filesystem monitoring
+# Install inotify-tools for filesystem monitoring and tcpdump for network monitoring
 RUN apt-get update && apt-get install -y --no-install-recommends \
     inotify-tools \
+    tcpdump \
     && rm -rf /var/lib/apt/lists/*
 
 # Create directory for sandbox operations

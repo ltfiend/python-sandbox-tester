@@ -10,6 +10,8 @@ shift
 SCRIPT_ARGS=("$@")
 LOG_FILE="/sandbox/logs/events.log"
 SUMMARY_FILE="/sandbox/logs/summary.log"
+NETWORK_LOG="/sandbox/logs/network.log"
+NETWORK_PCAP="/sandbox/logs/network.pcap"
 
 # Colors for output
 RED='\033[0;31m'
@@ -34,9 +36,10 @@ fi
 # Clear previous logs
 > "$LOG_FILE"
 > "$SUMMARY_FILE"
+> "$NETWORK_LOG"
 
 echo -e "${CYAN}╔════════════════════════════════════════════════════════════════╗${NC}"
-echo -e "${CYAN}║           Sandbox File Monitor - Starting Execution            ║${NC}"
+echo -e "${CYAN}║       Sandbox File & Network Monitor - Starting Execution      ║${NC}"
 echo -e "${CYAN}╚════════════════════════════════════════════════════════════════╝${NC}"
 echo ""
 echo -e "${BLUE}Script:${NC} $SCRIPT_PATH"
@@ -48,6 +51,16 @@ echo ""
 
 # Events to monitor
 EVENTS="access,modify,attrib,close_write,create,delete,moved_from,moved_to"
+
+# Start network monitoring with tcpdump
+# Capture all TCP/UDP traffic, excluding loopback-only localhost traffic
+# Log in a parseable format: timestamp, protocol, src, dst
+tcpdump -i any -n -l -q \
+    'not (src host 127.0.0.1 and dst host 127.0.0.1)' \
+    2>/dev/null | while read line; do
+        echo "$(date '+%Y-%m-%d %H:%M:%S')|$line"
+    done >> "$NETWORK_LOG" &
+TCPDUMP_PID=$!
 
 # Start multiple inotifywait processes to better cover the filesystem
 # Monitor /tmp specifically (common location for script operations)
@@ -116,7 +129,8 @@ echo "────────────────────────�
 # Give a moment for final events to be logged
 sleep 1
 
-# Stop all inotifywait processes
+# Stop all monitoring processes
+kill $TCPDUMP_PID 2>/dev/null || true
 kill $TMP_INOTIFY_PID 2>/dev/null || true
 kill $HOME_INOTIFY_PID 2>/dev/null || true
 kill $VAR_INOTIFY_PID 2>/dev/null || true
@@ -308,6 +322,137 @@ if [ -s "$LOG_FILE" ]; then
 
 else
     echo -e "${GREEN}No file system changes detected during script execution.${NC}"
+    echo ""
+fi
+
+# Network Activity Report
+echo -e "${CYAN}╔════════════════════════════════════════════════════════════════╗${NC}"
+echo -e "${CYAN}║                   Network Activity Report                      ║${NC}"
+echo -e "${CYAN}╚════════════════════════════════════════════════════════════════╝${NC}"
+echo ""
+
+if [ -s "$NETWORK_LOG" ]; then
+    # Parse network connections and extract unique src/dst pairs
+    declare -A OUTGOING_CONNECTIONS
+    declare -A INCOMING_CONNECTIONS
+    declare -A CONNECTION_FIRST_SEEN
+    declare -A CONNECTION_PROTOCOL
+
+    # Get container's IP addresses to determine direction
+    CONTAINER_IPS=$(hostname -I 2>/dev/null | tr ' ' '\n' | grep -v '^$')
+
+    is_container_ip() {
+        local ip="$1"
+        echo "$CONTAINER_IPS" | grep -qF "$ip"
+    }
+
+    while IFS='|' read -r timestamp tcpdump_line; do
+        [ -z "$tcpdump_line" ] && continue
+
+        # Parse tcpdump output format: "IP src.port > dst.port: proto ..."
+        # or "IP6 src.port > dst.port: proto ..."
+        if [[ "$tcpdump_line" =~ IP[6]?[[:space:]]+([^[:space:]]+)[[:space:]]+\>[[:space:]]+([^:]+):[[:space:]]+([^,]+) ]]; then
+            src="${BASH_REMATCH[1]}"
+            dst="${BASH_REMATCH[2]}"
+            proto="${BASH_REMATCH[3]}"
+
+            # Skip multicast/broadcast traffic
+            [[ "$dst" =~ ^224\. ]] && continue
+            [[ "$dst" =~ ^ff0 ]] && continue
+
+            # Extract IP and port (format: ip.port)
+            # For IPv4: last dot separates port
+            if [[ "$src" =~ ^(.+)\.([0-9]+)$ ]]; then
+                src_ip="${BASH_REMATCH[1]}"
+                src_port="${BASH_REMATCH[2]}"
+            else
+                continue  # Skip malformed entries
+            fi
+
+            if [[ "$dst" =~ ^(.+)\.([0-9]+)$ ]]; then
+                dst_ip="${BASH_REMATCH[1]}"
+                dst_port="${BASH_REMATCH[2]}"
+            else
+                continue  # Skip malformed entries
+            fi
+
+            # Determine direction based on container IP
+            if is_container_ip "$src_ip"; then
+                # Outgoing: from container to external
+                conn_key="${dst_ip}:${dst_port}"
+                if [ -z "${OUTGOING_CONNECTIONS[$conn_key]}" ]; then
+                    OUTGOING_CONNECTIONS["$conn_key"]="${src_ip}:${src_port}"
+                    CONNECTION_FIRST_SEEN["out:$conn_key"]="$timestamp"
+                    CONNECTION_PROTOCOL["out:$conn_key"]="$proto"
+                fi
+            elif is_container_ip "$dst_ip"; then
+                # Incoming: from external to container
+                # Only track if destination port is a service port (< 32768)
+                if [ "$dst_port" -lt 32768 ]; then
+                    conn_key="${src_ip}:${src_port} -> :${dst_port}"
+                    if [ -z "${INCOMING_CONNECTIONS[$conn_key]}" ]; then
+                        INCOMING_CONNECTIONS["$conn_key"]=1
+                        CONNECTION_FIRST_SEEN["in:$conn_key"]="$timestamp"
+                        CONNECTION_PROTOCOL["in:$conn_key"]="$proto"
+                    fi
+                fi
+            fi
+        fi
+    done < "$NETWORK_LOG"
+
+    TOTAL_OUTGOING=${#OUTGOING_CONNECTIONS[@]}
+    TOTAL_INCOMING=${#INCOMING_CONNECTIONS[@]}
+
+    echo -e "${YELLOW}Network Statistics:${NC}"
+    echo "  Outgoing connections: $TOTAL_OUTGOING"
+    echo "  Incoming connections: $TOTAL_INCOMING"
+    echo ""
+
+    if [ $TOTAL_OUTGOING -gt 0 ]; then
+        echo -e "${MAGENTA}═══════════════════════════════════════════════════════════════${NC}"
+        echo -e "${MAGENTA}  OUTGOING CONNECTIONS (Script initiated)${NC}"
+        echo -e "${MAGENTA}═══════════════════════════════════════════════════════════════${NC}"
+        echo ""
+
+        for dst in $(echo "${!OUTGOING_CONNECTIONS[@]}" | tr ' ' '\n' | sort -t: -k1,1 -k2,2n); do
+            src="${OUTGOING_CONNECTIONS[$dst]}"
+            first_seen="${CONNECTION_FIRST_SEEN[out:$dst]}"
+            proto="${CONNECTION_PROTOCOL[out:$dst]}"
+
+            # Split destination into IP and port
+            dst_ip="${dst%:*}"
+            dst_port="${dst##*:}"
+
+            echo -e "  ${GREEN}[OUT]${NC} ${dst_ip}:${dst_port}"
+            echo -e "    ${CYAN}Protocol:${NC} $proto"
+            echo -e "    ${CYAN}Local endpoint:${NC} $src"
+            echo -e "    ${CYAN}First seen:${NC} $first_seen"
+            echo ""
+        done
+    fi
+
+    if [ $TOTAL_INCOMING -gt 0 ]; then
+        echo -e "${BLUE}═══════════════════════════════════════════════════════════════${NC}"
+        echo -e "${BLUE}  INCOMING CONNECTIONS (External initiated)${NC}"
+        echo -e "${BLUE}═══════════════════════════════════════════════════════════════${NC}"
+        echo ""
+
+        for conn in $(echo "${!INCOMING_CONNECTIONS[@]}" | tr ' ' '\n' | sort); do
+            first_seen="${CONNECTION_FIRST_SEEN[in:$conn]}"
+            proto="${CONNECTION_PROTOCOL[in:$conn]}"
+            echo -e "  ${YELLOW}[IN]${NC} $conn"
+            echo -e "    ${CYAN}Protocol:${NC} $proto"
+            echo -e "    ${CYAN}First seen:${NC} $first_seen"
+            echo ""
+        done
+    fi
+
+    if [ $TOTAL_OUTGOING -eq 0 ] && [ $TOTAL_INCOMING -eq 0 ]; then
+        echo -e "${GREEN}No network connections detected.${NC}"
+        echo ""
+    fi
+else
+    echo -e "${GREEN}No network activity detected during script execution.${NC}"
     echo ""
 fi
 
