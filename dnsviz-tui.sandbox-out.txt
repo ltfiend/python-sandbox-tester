@@ -1,0 +1,841 @@
+
+ N  $  ./sandbox_dnsviz.sh
+Running dnsviz-tui in sandbox...
+Source: /home/peter/Git/dnsviz-tui/src
+
+Loading mounts from: /home/peter/Git/python-sandbox-tester/mounts.cfg
+  Mount: /home/peter/docker/bind9-auth-pri/mounts/etc/bind/keys -> /etc/bind/keys
+  Mount: /home/peter/docker/bind9-auth-pri -> /tmp
+  Mount: /home/peter/Git/dnsviz-tui/src -> /sandbox/data
+
+╔════════════════════════════════════════════════════════════════╗
+║       Sandbox File & Network Monitor - Starting Execution      ║
+╚════════════════════════════════════════════════════════════════╝
+
+Script: /sandbox/scripts/run_dnsviz_tui.py
+Start Time: 2026-01-16 23:38:56
+
+Starting Python script execution...
+────────────────────────────────────────────────────────────────
+
+Installing dependencies: textual>=0.50.0, dnspython>=2.6.0, rich>=13.0.0
+Dependencies installed successfully.
+
+Starting dnsviz-tui...
+============================================================
+
+────────────────────────────────────────────────────────────────
+
+╔════════════════════════════════════════════════════════════════╗
+║                    File Activity Report                        ║
+╚════════════════════════════════════════════════════════════════╝
+
+Script Exit Code: 0
+End Time: 2026-01-16 23:39:11
+
+Summary Statistics:
+  Total files affected: 156
+  User files:           145
+  System files:         11
+  Files accessed:       94
+  Files modified:       50
+  Files created:        69
+  Files deleted:        37
+
+═══════════════════════════════════════════════════════════════
+  USER FILE OPERATIONS (Script-Generated)
+═══════════════════════════════════════════════════════════════
+
+  [CREATED] /root/.cache
+    Permissions: drwxr-xr-x  Owner: root:root  Size: 4.0K
+    Events: CREATE,ISDIR,ACCESS
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED] /root/.cache/pip/http-v2/0
+    Permissions: drwxr-xr-x  Owner: root:root  Size: 4.0K
+    Events: CREATE,ISDIR,ACCESS
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED] /root/.cache/pip/http-v2/0/0
+    Permissions: drwxr-xr-x  Owner: root:root  Size: 4.0K
+    Events: CREATE,ISDIR,ACCESS
+    First seen: 2026-01-16 23:38:57
+
+  [MOVED IN] /root/.cache/pip/http-v2/0/0/c/5/8/00c5829640735b393454410c3a4fd2add8f276194213f90199da86b7
+    Permissions: -rw-r--r--  Owner: root:root  Size: 1.2K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:57
+
+  [MOVED IN] /root/.cache/pip/http-v2/0/0/c/5/8/00c5829640735b393454410c3a4fd2add8f276194213f90199da86b7.body
+    Permissions: -rw-r--r--  Owner: root:root  Size: 2.8K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/0/0/c/5/8/00c5829640735b393454410c3a4fd2add8f276194213f90199da86b7.body5tpwgmyq.tmp
+    Events: CREATE,ATTRIB,MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/0/0/c/5/8/00c5829640735b393454410c3a4fd2add8f276194213f90199da86b729cceeov.tmp
+    Events: CREATE,ATTRIB,MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED] /root/.cache/pip/http-v2/0/3
+    Permissions: drwxr-xr-x  Owner: root:root  Size: 4.0K
+    Events: CREATE,ISDIR,ACCESS
+    First seen: 2026-01-16 23:38:58
+
+  [MOVED IN] /root/.cache/pip/http-v2/0/3/5/3/c/0353ce7bf65f6dd4f2d8c0c61c10e81bbb5fd88f429ba64386c5cb43
+    Permissions: -rw-r--r--  Owner: root:root  Size: 1.8K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:58
+
+  [MOVED IN] /root/.cache/pip/http-v2/0/3/5/3/c/0353ce7bf65f6dd4f2d8c0c61c10e81bbb5fd88f429ba64386c5cb43.body
+    Permissions: -rw-r--r--  Owner: root:root  Size: 1.7K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:58
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/0/3/5/3/c/0353ce7bf65f6dd4f2d8c0c61c10e81bbb5fd88f429ba64386c5cb43.bodyb4ze4sea.tmp
+    Events: CREATE,ATTRIB,MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:58
+
+  [MODIFIED] /root/.cache/pip/http-v2/0/3/5/3/c/0353ce7bf65f6dd4f2d8c0c61c10e81bbb5fd88f429ba64386c5cb434ubqc1r6.tmp
+    Events: ATTRIB,MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:58
+
+  [MOVED IN] /root/.cache/pip/http-v2/0/e/9/2/3/0e9236c91bb59776c7f2fdd63896704ef9c5ad60d16730cd6226e8a0
+    Permissions: -rw-r--r--  Owner: root:root  Size: 1.8K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:57
+
+  [MOVED IN] /root/.cache/pip/http-v2/0/e/9/2/3/0e9236c91bb59776c7f2fdd63896704ef9c5ad60d16730cd6226e8a0.body
+    Permissions: -rw-r--r--  Owner: root:root  Size: 5.6K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/0/e/9/2/3/0e9236c91bb59776c7f2fdd63896704ef9c5ad60d16730cd6226e8a0.bodyn79t5io2.tmp
+    Events: CREATE,MODIFY,ATTRIB,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/0/e/9/2/3/0e9236c91bb59776c7f2fdd63896704ef9c5ad60d16730cd6226e8a0ot5tjl4r.tmp
+    Events: CREATE,ATTRIB,MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED] /root/.cache/pip/http-v2/5
+    Permissions: drwxr-xr-x  Owner: root:root  Size: 4.0K
+    Events: CREATE,ISDIR,ACCESS
+    First seen: 2026-01-16 23:38:58
+
+  [MOVED IN] /root/.cache/pip/http-v2/5/a/c/7/0/5ac70899c85e2d9fd44cfd35b90c343061433e510bfcf7024a916748
+    Permissions: -rw-r--r--  Owner: root:root  Size: 1.1K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:58
+
+  [MOVED IN] /root/.cache/pip/http-v2/5/a/c/7/0/5ac70899c85e2d9fd44cfd35b90c343061433e510bfcf7024a916748.body
+    Permissions: -rw-r--r--  Owner: root:root  Size: 6.1K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:58
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/5/a/c/7/0/5ac70899c85e2d9fd44cfd35b90c343061433e510bfcf7024a916748.bodyp6dmk56q.tmp
+    Events: CREATE,MODIFY,ATTRIB,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:58
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/5/a/c/7/0/5ac70899c85e2d9fd44cfd35b90c343061433e510bfcf7024a916748_l01o0ju.tmp
+    Events: CREATE,ATTRIB,MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:58
+
+  [CREATED] /root/.cache/pip/http-v2/8
+    Permissions: drwxr-xr-x  Owner: root:root  Size: 4.0K
+    Events: CREATE,ISDIR,ACCESS
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED] /root/.cache/pip/http-v2/8/a
+    Permissions: drwxr-xr-x  Owner: root:root  Size: 4.0K
+    Events: CREATE,ISDIR,ACCESS
+    First seen: 2026-01-16 23:38:57
+
+  [MOVED IN] /root/.cache/pip/http-v2/8/a/7/9/a/8a79a2286b07c473ab6d687538821a42b53580acf656279bdc7d6368
+    Permissions: -rw-r--r--  Owner: root:root  Size: 1.1K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:57
+
+  [MOVED IN] /root/.cache/pip/http-v2/8/a/7/9/a/8a79a2286b07c473ab6d687538821a42b53580acf656279bdc7d6368.body
+    Permissions: -rw-r--r--  Owner: root:root  Size: 8.3K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/8/a/7/9/a/8a79a2286b07c473ab6d687538821a42b53580acf656279bdc7d6368.bodyxhm1sy58.tmp
+    Events: CREATE,MODIFY,ATTRIB,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/8/a/7/9/a/8a79a2286b07c473ab6d687538821a42b53580acf656279bdc7d6368zbgvoua5.tmp
+    Events: CREATE,ATTRIB,MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED] /root/.cache/pip/http-v2/8/c
+    Permissions: drwxr-xr-x  Owner: root:root  Size: 4.0K
+    Events: CREATE,ISDIR,ACCESS
+    First seen: 2026-01-16 23:38:58
+
+  [MOVED IN] /root/.cache/pip/http-v2/8/c/5/2/7/8c527ad20832a722512d5cd2d14dd24c99e3b6c701ce2a123e3bb066
+    Permissions: -rw-r--r--  Owner: root:root  Size: 1.1K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:58
+
+  [MOVED IN] /root/.cache/pip/http-v2/8/c/5/2/7/8c527ad20832a722512d5cd2d14dd24c99e3b6c701ce2a123e3bb066.body
+    Permissions: -rw-r--r--  Owner: root:root  Size: 56K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:58
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/8/c/5/2/7/8c527ad20832a722512d5cd2d14dd24c99e3b6c701ce2a123e3bb066.bodyzf8n_sdw.tmp
+    Events: CREATE,MODIFY,ATTRIB,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:58
+
+  [MODIFIED] /root/.cache/pip/http-v2/8/c/5/2/7/8c527ad20832a722512d5cd2d14dd24c99e3b6c701ce2a123e3bb066lt499h_j.tmp
+    Events: CLOSE_WRITE,CLOSE,MOVED_FROM
+    First seen: 2026-01-16 23:38:58
+
+  [MOVED IN] /root/.cache/pip/http-v2/8/f/9/6/3/8f963cfa19dda41a942108f7da8ff061630465e384ba00000acdab79
+    Permissions: -rw-r--r--  Owner: root:root  Size: 1.2K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:57
+
+  [MOVED IN] /root/.cache/pip/http-v2/8/f/9/6/3/8f963cfa19dda41a942108f7da8ff061630465e384ba00000acdab79.body
+    Permissions: -rw-r--r--  Owner: root:root  Size: 8.9K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/8/f/9/6/3/8f963cfa19dda41a942108f7da8ff061630465e384ba00000acdab79.bodyhts92ex5.tmp
+    Events: CREATE,MODIFY,ATTRIB,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:57
+
+  [MODIFIED] /root/.cache/pip/http-v2/8/f/9/6/3/8f963cfa19dda41a942108f7da8ff061630465e384ba00000acdab793_arstmw.tmp
+    Events: MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED] /root/.cache/pip/http-v2/9
+    Permissions: drwxr-xr-x  Owner: root:root  Size: 4.0K
+    Events: CREATE,ISDIR,ACCESS
+    First seen: 2026-01-16 23:38:58
+
+  [MOVED IN] /root/.cache/pip/http-v2/9/a/6/d/6/9a6d67e81d7332e23d3dd6b2365cada014a972562711ad2167d6a5d3
+    Permissions: -rw-r--r--  Owner: root:root  Size: 1.1K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:58
+
+  [MOVED IN] /root/.cache/pip/http-v2/9/a/6/d/6/9a6d67e81d7332e23d3dd6b2365cada014a972562711ad2167d6a5d3.body
+    Permissions: -rw-r--r--  Owner: root:root  Size: 20K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:58
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/9/a/6/d/6/9a6d67e81d7332e23d3dd6b2365cada014a972562711ad2167d6a5d3.bodyi57dujv5.tmp
+    Events: CREATE,MODIFY,ATTRIB,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:58
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/9/a/6/d/6/9a6d67e81d7332e23d3dd6b2365cada014a972562711ad2167d6a5d3i7_t3d01.tmp
+    Events: CREATE,ATTRIB,MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:58
+
+  [CREATED] /root/.cache/pip/http-v2/a
+    Permissions: drwxr-xr-x  Owner: root:root  Size: 4.0K
+    Events: CREATE,ISDIR,ACCESS
+    First seen: 2026-01-16 23:38:58
+
+  [MOVED IN] /root/.cache/pip/http-v2/a/6/2/2/5/a622526fe66fbbbcf02c0e860961be9a4512c55b5157d0ffdf0d2f86
+    Permissions: -rw-r--r--  Owner: root:root  Size: 1.2K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:58
+
+  [MOVED IN] /root/.cache/pip/http-v2/a/6/2/2/5/a622526fe66fbbbcf02c0e860961be9a4512c55b5157d0ffdf0d2f86.body
+    Permissions: -rw-r--r--  Owner: root:root  Size: 700K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:58
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/a/6/2/2/5/a622526fe66fbbbcf02c0e860961be9a4512c55b5157d0ffdf0d2f86.bodyzr0nhefo.tmp
+    Events: CREATE,MODIFY,ATTRIB,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:58
+
+  [MODIFIED] /root/.cache/pip/http-v2/a/6/2/2/5/a622526fe66fbbbcf02c0e860961be9a4512c55b5157d0ffdf0d2f86e1d_0n5z.tmp
+    Events: ATTRIB,MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:58
+
+  [CREATED] /root/.cache/pip/http-v2/c/0
+    Permissions: drwxr-xr-x  Owner: root:root  Size: 4.0K
+    Events: CREATE,ISDIR,ACCESS
+    First seen: 2026-01-16 23:38:57
+
+  [MOVED IN] /root/.cache/pip/http-v2/c/0/9/2/7/c0927acadab41f4a481973f789e582ca75a08edec670d63d4dfe1a32
+    Permissions: -rw-r--r--  Owner: root:root  Size: 1.8K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:57
+
+  [MOVED IN] /root/.cache/pip/http-v2/c/0/9/2/7/c0927acadab41f4a481973f789e582ca75a08edec670d63d4dfe1a32.body
+    Permissions: -rw-r--r--  Owner: root:root  Size: 2.7K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/c/0/9/2/7/c0927acadab41f4a481973f789e582ca75a08edec670d63d4dfe1a32.bodyubmfiwt0.tmp
+    Events: CREATE,ATTRIB,MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:57
+
+  [MODIFIED] /root/.cache/pip/http-v2/c/0/9/2/7/c0927acadab41f4a481973f789e582ca75a08edec670d63d4dfe1a329nks_eqc.tmp
+    Events: ATTRIB,MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED] /root/.cache/pip/http-v2/c/7
+    Permissions: drwxr-xr-x  Owner: root:root  Size: 4.0K
+    Events: CREATE,ISDIR,ACCESS
+    First seen: 2026-01-16 23:38:58
+
+  [MOVED IN] /root/.cache/pip/http-v2/c/7/c/e/6/c7ce6aba4da4c45bd3b5779e58b444a06a2ffacc0b1710cc6fe6df9d
+    Permissions: -rw-r--r--  Owner: root:root  Size: 1.2K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:58
+
+  [MOVED IN] /root/.cache/pip/http-v2/c/7/c/e/6/c7ce6aba4da4c45bd3b5779e58b444a06a2ffacc0b1710cc6fe6df9d.body
+    Permissions: -rw-r--r--  Owner: root:root  Size: 2.0K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:58
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/c/7/c/e/6/c7ce6aba4da4c45bd3b5779e58b444a06a2ffacc0b1710cc6fe6df9d.bodyd5721vqt.tmp
+    Events: CREATE,ATTRIB,MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:58
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/c/7/c/e/6/c7ce6aba4da4c45bd3b5779e58b444a06a2ffacc0b1710cc6fe6df9dk8vbxpuo.tmp
+    Events: CREATE,ATTRIB,MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:58
+
+  [MOVED IN] /root/.cache/pip/http-v2/c/d/8/6/2/cd86203b7b33b2fb3835af933a92a94e360e05c30d8b8ebb97f993bd
+    Permissions: -rw-r--r--  Owner: root:root  Size: 1.8K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:57
+
+  [MOVED IN] /root/.cache/pip/http-v2/c/d/8/6/2/cd86203b7b33b2fb3835af933a92a94e360e05c30d8b8ebb97f993bd.body
+    Permissions: -rw-r--r--  Owner: root:root  Size: 62K
+    Events: MOVED_TO
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/c/d/8/6/2/cd86203b7b33b2fb3835af933a92a94e360e05c30d8b8ebb97f993bd.body9revxdo0.tmp
+    Events: CREATE,MODIFY,ATTRIB,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:57
+
+  [CREATED+MODIFIED] /root/.cache/pip/http-v2/c/d/8/6/2/cd86203b7b33b2fb3835af933a92a94e360e05c30d8b8ebb97f993bdqoejee82.tmp
+    Events: CREATE,ATTRIB,MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:57
+
+  [ACCESSED] /sandbox/data/
+    Permissions: drwxrwxr-x  Owner: nbuser:nbuser  Size: 4.0K
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui
+    Permissions: drwxrwxr-x  Owner: nbuser:nbuser  Size: 4.0K
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/
+    Permissions: drwxrwxr-x  Owner: nbuser:nbuser  Size: 4.0K
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/__pycache__/__init__.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 262
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/__pycache__/__main__.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 532
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/__pycache__/app.cpython-312.pyc
+    Permissions: -rw-r--r--  Owner: root:root  Size: 21K
+    Events: ACCESS,MOVED_TO
+    First seen: 2026-01-16 23:38:59
+
+  [CREATED+MODIFIED] /sandbox/data/dnsviz_tui/__pycache__/app.cpython-312.pyc.140003802227616
+    Events: CREATE,MODIFY,CLOSE_WRITE,MOVED_FROM
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/app.py
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 13K
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/dns
+    Permissions: drwxrwxr-x  Owner: nbuser:nbuser  Size: 4.0K
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/dns/
+    Permissions: drwxrwxr-x  Owner: nbuser:nbuser  Size: 4.0K
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/dns/__pycache__/__init__.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 437
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/dns/__pycache__/dnssec.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 15K
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/dns/__pycache__/records.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 8.8K
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/dns/__pycache__/resolver.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 19K
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/export
+    Permissions: drwxrwxr-x  Owner: nbuser:nbuser  Size: 4.0K
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/export/
+    Permissions: drwxrwxr-x  Owner: nbuser:nbuser  Size: 4.0K
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/export/__pycache__/__init__.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 395
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/export/__pycache__/json_export.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 5.1K
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/export/__pycache__/text_export.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 7.8K
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/models
+    Permissions: drwxrwxr-x  Owner: nbuser:nbuser  Size: 4.0K
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/models/
+    Permissions: drwxrwxr-x  Owner: nbuser:nbuser  Size: 4.0K
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/models/__pycache__/__init__.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 441
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/models/__pycache__/chain.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 15K
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/views
+    Permissions: drwxrwxr-x  Owner: nbuser:nbuser  Size: 4.0K
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/views/
+    Permissions: drwxrwxr-x  Owner: nbuser:nbuser  Size: 4.0K
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/views/__pycache__/__init__.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 449
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/views/__pycache__/diagram_view.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 36K
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/views/__pycache__/table_view.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 15K
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/views/__pycache__/tree_view.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 11K
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/widgets
+    Permissions: drwxrwxr-x  Owner: nbuser:nbuser  Size: 4.0K
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/widgets/
+    Permissions: drwxrwxr-x  Owner: nbuser:nbuser  Size: 4.0K
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/widgets/__pycache__/__init__.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 446
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/widgets/__pycache__/domain_input.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 2.4K
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/widgets/__pycache__/history_panel.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 6.4K
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/data/dnsviz_tui/widgets/__pycache__/status_bar.cpython-312.pyc
+    Permissions: -rw-rw-r--  Owner: nbuser:nbuser  Size: 4.3K
+    Events: ACCESS
+    First seen: 2026-01-16 23:38:59
+
+  [ACCESSED] /sandbox/workspace/
+    Permissions: drwxr-xr-x  Owner: root:root  Size: 4.0K
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:59
+
+  [DELETED] /tmp/7vffl0y9
+    (File no longer exists)
+    Events: CREATE,MODIFY,CLOSE_WRITE,DELETE
+    First seen: 2026-01-16 23:38:57
+
+  [DELETED] /tmp/pip-build-tracker-15yitrs_
+    (File no longer exists)
+    Events: CREATE,ISDIR,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:58
+
+  [ACCESSED] /tmp/pip-build-tracker-15yitrs_/
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-ephem-wheel-cache-6m9dibbb
+    (File no longer exists)
+    Events: CREATE,ISDIR,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:58
+
+  [ACCESSED] /tmp/pip-ephem-wheel-cache-6m9dibbb/
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-install-oetcrbuz
+    (File no longer exists)
+    Events: CREATE,ISDIR,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:58
+
+  [ACCESSED] /tmp/pip-install-oetcrbuz/
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-metadata-9bb9yj9e
+    (File no longer exists)
+    Events: CREATE,ISDIR,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:58
+
+  [ACCESSED] /tmp/pip-metadata-9bb9yj9e/
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-metadata-9bb9yj9e/METADATA
+    (File no longer exists)
+    Events: CREATE,MODIFY,CLOSE_WRITE,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-metadata-ma2m8g36
+    (File no longer exists)
+    Events: CREATE,ISDIR,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:58
+
+  [ACCESSED] /tmp/pip-metadata-ma2m8g36/
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-metadata-ma2m8g36/METADATA
+    (File no longer exists)
+    Events: CREATE,MODIFY,CLOSE_WRITE,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-metadata-o8j11aue
+    (File no longer exists)
+    Events: CREATE,ISDIR,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:58
+
+  [ACCESSED] /tmp/pip-metadata-o8j11aue/
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-metadata-o8j11aue/METADATA
+    (File no longer exists)
+    Events: CREATE,MODIFY,CLOSE_WRITE,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-metadata-seqhb53e
+    (File no longer exists)
+    Events: CREATE,ISDIR,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:58
+
+  [ACCESSED] /tmp/pip-metadata-seqhb53e/
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-metadata-seqhb53e/METADATA
+    (File no longer exists)
+    Events: CREATE,MODIFY,CLOSE_WRITE,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-unpack-03dzi22n
+    (File no longer exists)
+    Events: CREATE,ISDIR,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:58
+
+  [ACCESSED] /tmp/pip-unpack-03dzi22n/
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-unpack-03dzi22n/textual-7.3.0-py3-none-any.whl.metadata
+    (File no longer exists)
+    Events: CREATE,MODIFY,CLOSE_WRITE,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-unpack-gvzbefs9
+    (File no longer exists)
+    Events: CREATE,ISDIR,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:58
+
+  [ACCESSED] /tmp/pip-unpack-gvzbefs9/
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-unpack-gvzbefs9/linkify_it_py-2.0.3-py3-none-any.whl
+    (File no longer exists)
+    Events: CREATE,MODIFY,CLOSE_WRITE,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-unpack-gvzbefs9/mdit_py_plugins-0.5.0-py3-none-any.whl
+    (File no longer exists)
+    Events: CREATE,MODIFY,CLOSE_WRITE,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-unpack-gvzbefs9/textual-7.3.0-py3-none-any.whl
+    (File no longer exists)
+    Events: CREATE,MODIFY,CLOSE_WRITE,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-unpack-gvzbefs9/uc_micro_py-1.0.3-py3-none-any.whl
+    (File no longer exists)
+    Events: CREATE,MODIFY,CLOSE_WRITE,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-unpack-ngv9g0i_
+    (File no longer exists)
+    Events: CREATE,ISDIR,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:58
+
+  [ACCESSED] /tmp/pip-unpack-ngv9g0i_/
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-unpack-ngv9g0i_/mdit_py_plugins-0.5.0-py3-none-any.whl.metadata
+    (File no longer exists)
+    Events: CREATE,MODIFY,CLOSE_WRITE,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-unpack-rmp5vvtv
+    (File no longer exists)
+    Events: CREATE,ISDIR,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:58
+
+  [ACCESSED] /tmp/pip-unpack-rmp5vvtv/
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-unpack-rmp5vvtv/linkify_it_py-2.0.3-py3-none-any.whl.metadata
+    (File no longer exists)
+    Events: CREATE,MODIFY,CLOSE_WRITE,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:57
+    Last seen:  2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-unpack-vlo3e50e
+    (File no longer exists)
+    Events: CREATE,ISDIR,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:58
+
+  [ACCESSED] /tmp/pip-unpack-vlo3e50e/
+    Events: ACCESS,ISDIR
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/pip-unpack-vlo3e50e/uc_micro_py-1.0.3-py3-none-any.whl.metadata
+    (File no longer exists)
+    Events: CREATE,MODIFY,CLOSE_WRITE,ACCESS,DELETE
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/tmp4rvt7t7u
+    (File no longer exists)
+    Events: CREATE,MODIFY,DELETE,CLOSE_WRITE
+    First seen: 2026-01-16 23:38:57
+
+  [DELETED] /tmp/tmp8b7ppc1x
+    (File no longer exists)
+    Events: CREATE,MODIFY,DELETE,CLOSE_WRITE
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/tmp8gngklvq
+    (File no longer exists)
+    Events: CREATE,MODIFY,DELETE,CLOSE_WRITE
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/tmp9i_qlsxd
+    (File no longer exists)
+    Events: CREATE,MODIFY,DELETE,CLOSE_WRITE
+    First seen: 2026-01-16 23:38:57
+
+  [DELETED] /tmp/tmp9qclv_2p
+    (File no longer exists)
+    Events: CREATE,MODIFY,DELETE,CLOSE_WRITE
+    First seen: 2026-01-16 23:38:57
+
+  [DELETED] /tmp/tmpa5lcfd5h
+    (File no longer exists)
+    Events: CREATE,MODIFY,DELETE,CLOSE_WRITE
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/tmpdz_jfwgv
+    (File no longer exists)
+    Events: CREATE,MODIFY,DELETE,CLOSE_WRITE
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/tmplvqdiwjq
+    (File no longer exists)
+    Events: CREATE,MODIFY,DELETE,CLOSE_WRITE
+    First seen: 2026-01-16 23:38:57
+
+  [DELETED] /tmp/tmppvglfpmk
+    (File no longer exists)
+    Events: CREATE,MODIFY,DELETE,CLOSE_WRITE
+    First seen: 2026-01-16 23:38:57
+
+  [DELETED] /tmp/tmpqys4gqjy
+    (File no longer exists)
+    Events: CREATE,MODIFY,DELETE,CLOSE_WRITE
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/tmpum87s75j
+    (File no longer exists)
+    Events: CREATE,MODIFY,DELETE,CLOSE_WRITE
+    First seen: 2026-01-16 23:38:58
+
+  [DELETED] /tmp/tmpz13gtfxv
+    (File no longer exists)
+    Events: CREATE,MODIFY,DELETE,CLOSE_WRITE
+    First seen: 2026-01-16 23:38:57
+
+═══════════════════════════════════════════════════════════════
+  SYSTEM FILE OPERATIONS (Libraries, Config, etc.)
+═══════════════════════════════════════════════════════════════
+
+  [ACC] drwxr-xr-x root:root /etc/
+  [ACC] drwxrwx--- nbuser:nbuser /etc/bind/keys/
+  [ACC] -rw-r--r-- root:root /etc/debian_version
+  [ACC] -rw-r--r-- root:root /etc/gai.conf
+  [ACC] -rw-r--r-- root:root /etc/group
+  [ACC] -rw-r--r-- root:root /etc/host.conf
+  [ACC] -rw-r--r-- root:root /etc/mime.types
+  [ACC] -rw-r--r-- root:root /etc/nsswitch.conf
+  [ACC] -rw-r--r-- root:root /etc/passwd
+  [ACC] -rw-r--r-- root:root /etc/ssl/certs/ca-certificates.crt
+  [ACC] -rw-r--r-- root:root /etc/ssl/openssl.cnf
+
+╔════════════════════════════════════════════════════════════════╗
+║                   Network Activity Report                      ║
+╚════════════════════════════════════════════════════════════════╝
+
+Network Statistics:
+  Outgoing connections: 11
+  Incoming connections: 0
+
+═══════════════════════════════════════════════════════════════
+  OUTGOING CONNECTIONS (Script initiated)
+═══════════════════════════════════════════════════════════════
+
+  [OUT] 151.101.0.223:443
+    Protocol: tcp 0
+    Local endpoint: 172.17.0.2:37206
+    First seen: 2026-01-16 23:38:57
+
+  [OUT] 156.154.104.22:53
+    Protocol: UDP
+    Local endpoint: 172.17.0.2:44582
+    First seen: 2026-01-16 23:39:05
+
+  [OUT] 156.154.105.22:53
+    Protocol: UDP
+    Local endpoint: 172.17.0.2:37967
+    First seen: 2026-01-16 23:39:05
+
+  [OUT] 192.168.1.3:53
+    Protocol: UDP
+    Local endpoint: 172.17.0.2:57633
+    First seen: 2026-01-16 23:38:57
+
+  [OUT] 3.219.167.212:53
+    Protocol: UDP
+    Local endpoint: 172.17.0.2:55419
+    First seen: 2026-01-16 23:39:05
+
+  [OUT] 37.209.192.6:53
+    Protocol: UDP
+    Local endpoint: 172.17.0.2:46897
+    First seen: 2026-01-16 23:39:05
+
+  [OUT] 37.209.194.6:53
+    Protocol: UDP
+    Local endpoint: 172.17.0.2:50108
+    First seen: 2026-01-16 23:39:05
+
+  [OUT] 37.209.196.6:53
+    Protocol: UDP
+    Local endpoint: 172.17.0.2:60190
+    First seen: 2026-01-16 23:39:05
+
+  [OUT] 52.86.190.135:53
+    Protocol: UDP
+    Local endpoint: 172.17.0.2:46825
+    First seen: 2026-01-16 23:39:05
+
+  [OUT] 74.110.167.35:53
+    Protocol: UDP
+    Local endpoint: 172.17.0.2:45893
+    First seen: 2026-01-16 23:39:05
+
+  [OUT] 74.110.167.38:53
+    Protocol: UDP
+    Local endpoint: 172.17.0.2:46909
+    First seen: 2026-01-16 23:39:05
+
+╔════════════════════════════════════════════════════════════════╗
+║                      End of Report                             ║
+╚════════════════════════════════════════════════════════════════╝
+ peter@Westworld  ~/Git/python-sandbox-tester  main  3  🕒 18:39:14 
+ I  $  
+

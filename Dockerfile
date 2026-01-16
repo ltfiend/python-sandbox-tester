@@ -8,6 +8,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     tcpdump \
     && rm -rf /var/lib/apt/lists/*
 
+# Install Python dependencies for dnsviz-tui
+RUN pip install --no-cache-dir \
+    "textual>=0.50.0" \
+    "dnspython>=2.6.0" \
+    "rich>=13.0.0"
+
 # Create directory for sandbox operations
 RUN mkdir -p /sandbox /sandbox/scripts /sandbox/workspace /sandbox/logs
 

@@ -3,9 +3,10 @@
 Wrapper script to run dnsviz-tui module in the sandbox.
 
 This script:
-1. Installs required dependencies
-2. Adds the mounted source directory to PYTHONPATH
-3. Runs the dnsviz_tui module
+1. Adds the mounted source directory to PYTHONPATH
+2. Runs the dnsviz_tui module
+
+Dependencies (textual, dnspython, rich) are pre-installed in the Docker image.
 
 Mount the dnsviz-tui/src directory to /sandbox/data before running:
     ./run_sandbox.sh -d /path/to/dnsviz-tui/src run_dnsviz_tui.py
@@ -14,18 +15,6 @@ Mount the dnsviz-tui/src directory to /sandbox/data before running:
 import subprocess
 import sys
 import os
-
-
-def install_dependencies():
-    """Install required packages."""
-    deps = ["textual>=0.50.0", "dnspython>=2.6.0", "rich>=13.0.0"]
-    print(f"Installing dependencies: {', '.join(deps)}")
-    subprocess.check_call(
-        [sys.executable, "-m", "pip", "install", "--quiet"] + deps,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.STDOUT,
-    )
-    print("Dependencies installed successfully.\n")
 
 
 def main():
@@ -38,9 +27,6 @@ def main():
         print("\nMake sure to mount the dnsviz-tui/src directory:")
         print("  ./run_sandbox.sh -d /path/to/dnsviz-tui/src run_dnsviz_tui.py")
         sys.exit(1)
-
-    # Install dependencies
-    install_dependencies()
 
     # Add the src directory to Python path
     sys.path.insert(0, src_path)
